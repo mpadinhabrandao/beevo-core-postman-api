@@ -4338,6 +4338,424 @@
       "id": "d88f470c-71c7-403e-8475-00e86aecdf31"
     },
     {
+      "name": "ASSETS",
+      "item": [
+        {
+          "name": "List Directory",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{domainURL}}mediamanagement/v1/assets?path=/medias/",
+              "host": [
+                "{{domainURL}}mediamanagement"
+              ],
+              "path": [
+                "v1",
+                "assets"
+              ],
+              "query": [
+                {
+                  "key": "type",
+                  "value": "file",
+                  "disabled": true
+                },
+                {
+                  "key": "path",
+                  "value": "/medias/"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Files details",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{domainURL}}mediamanagement/v1/assets/info?path=/medias/blog/blog/not-found.jpg",
+              "host": [
+                "{{domainURL}}mediamanagement"
+              ],
+              "path": [
+                "v1",
+                "assets",
+                "info"
+              ],
+              "query": [
+                {
+                  "key": "path",
+                  "value": "/medias/blog/blog/not-found.jpg"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create a Directory",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"path\": \"/\",\n  \"name\": \"summer\",\n  \"type\": \"directory\"\n}\n"
+            },
+            "url": {
+              "raw": "{{domainURL}}mediamanagement/v1/assets",
+              "host": [
+                "{{domainURL}}mediamanagement"
+              ],
+              "path": [
+                "v1",
+                "assets"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Rename Directory",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"path\": \"/medias/nof-found\",\n  \"new_name\": \"new-dir\"\n}\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{domainURL}}mediamanagement/v1/assets",
+              "host": [
+                "{{domainURL}}mediamanagement"
+              ],
+              "path": [
+                "v1",
+                "assets"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete File or Directory",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{domainURL}}mediamanagement/v1/assets?path=/medias/not-found",
+              "host": [
+                "{{domainURL}}mediamanagement"
+              ],
+              "path": [
+                "v1",
+                "assets"
+              ],
+              "query": [
+                {
+                  "key": "path",
+                  "value": "/medias/not-found"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Move File or Directory",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"source_path\": \"/medias/teste/categories\",\n  \"destination_path\": \"/new-categories\"\n}\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{domainURL}}mediamanagement/v1/assets/move",
+              "host": [
+                "{{domainURL}}mediamanagement"
+              ],
+              "path": [
+                "v1",
+                "assets",
+                "move"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Copy File or Directory",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"source_path\": \"/new-categories\",\n  \"destination_path\": \"/not-found/new-categories-copied\"\n}\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{domainURL}}mediamanagement/v1/assets/copy",
+              "host": [
+                "{{domainURL}}mediamanagement"
+              ],
+              "path": [
+                "v1",
+                "assets",
+                "copy"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Upload File",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "path",
+                  "value": "/dir-not-found",
+                  "type": "text"
+                },
+                {
+                  "key": "override",
+                  "value": "false",
+                  "type": "text"
+                },
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": "/Users/mpb/Desktop/test.png"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{domainURL}}mediamanagement/v1/assets/upload",
+              "host": [
+                "{{domainURL}}mediamanagement"
+              ],
+              "path": [
+                "v1",
+                "assets",
+                "upload"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Upload File by URL",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"path\": \"/not-found-dir/\",\n    \"url\": \"https://www.lojaglamourosa.com/resources/medias/banners/banners/55e414563d30613e535a3a7b0b744cc8.jpg\", \n    \"overwrite\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{domainURL}}mediamanagement/v1/assets/upload-url",
+              "host": [
+                "{{domainURL}}mediamanagement"
+              ],
+              "path": [
+                "v1",
+                "assets",
+                "upload-url"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Download File",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{domainURL}}mediamanagement/v1/assets/download?path=/flags/not-found.jpeg",
+              "host": [
+                "{{domainURL}}mediamanagement"
+              ],
+              "path": [
+                "v1",
+                "assets",
+                "download"
+              ],
+              "query": [
+                {
+                  "key": "path",
+                  "value": "/flags/not-found.jpeg"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Extract compress file",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"path\": \"/flags/not-found.zip\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{domainURL}}mediamanagement/v1/assets/extract",
+              "host": [
+                "{{domainURL}}mediamanagement"
+              ],
+              "path": [
+                "v1",
+                "assets",
+                "extract"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
       "name": "SCHEDULER",
       "item": [
         {
