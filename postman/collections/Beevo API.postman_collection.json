@@ -5234,6 +5234,132 @@
             }
           ],
           "id": "22f8d3ae-3bde-45b5-8969-d82a8e284d66"
+        },
+        {
+          "name": "Audit",
+          "item": [
+            {
+              "name": "Audit List",
+              "id": "3a8f9b2c-4d5e-6f7a-8b9c-0d1e2f3a4b5c",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{domainURL}}scheduler/v1/audit",
+                  "host": [
+                    "{{domainURL}}scheduler"
+                  ],
+                  "path": [
+                    "v1",
+                    "audit"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Audit Details",
+              "id": "4b9c0d1e-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{domainURL}}scheduler/v1/audit/a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+                  "host": [
+                    "{{domainURL}}scheduler"
+                  ],
+                  "path": [
+                    "v1",
+                    "audit",
+                    "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Audit by Job",
+              "id": "5c0d1e2f-6f7a-8b9c-0d1e-2f3a4b5c6d7e",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{domainURL}}scheduler/v1/jobs/667da7f5-08cc-43b1-971d-c4d38e961079/audit",
+                  "host": [
+                    "{{domainURL}}scheduler"
+                  ],
+                  "path": [
+                    "v1",
+                    "jobs",
+                    "667da7f5-08cc-43b1-971d-c4d38e961079",
+                    "audit"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Active Locks Audit",
+              "id": "6d1e2f3a-7a8b-9c0d-1e2f-3a4b5c6d7e8f",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{domainURL}}scheduler/v1/audit/active",
+                  "host": [
+                    "{{domainURL}}scheduler"
+                  ],
+                  "path": [
+                    "v1",
+                    "audit",
+                    "active"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ],
+          "id": "7e2f3a4b-8b9c-0d1e-2f3a-4b5c6d7e8f9a"
         }
       ],
       "id": "ef6790a4-94e2-4c0e-b632-c7c18cfa15c8"
