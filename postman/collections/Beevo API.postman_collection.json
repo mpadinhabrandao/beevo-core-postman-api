@@ -2150,7 +2150,7 @@
               },
               "status": "OK",
               "code": 200,
-              "_postman_previewlanguage": null,
+              "_postman_previewlanguage": "Text",
               "header": [
                 {
                   "key": "Server",
@@ -4342,6 +4342,7 @@
       "item": [
         {
           "name": "List Directory",
+          "id": "88c92882-6ef3-4b21-ae1b-3fec459b02e3",
           "request": {
             "auth": {
               "type": "bearer",
@@ -4381,6 +4382,7 @@
         },
         {
           "name": "Get Files details",
+          "id": "ba523d5d-a433-45ea-9da2-719a6fc0659b",
           "request": {
             "auth": {
               "type": "bearer",
@@ -4416,6 +4418,7 @@
         },
         {
           "name": "Create a Directory",
+          "id": "bd890b62-5712-4dc6-8da9-46a891106774",
           "request": {
             "auth": {
               "type": "bearer",
@@ -4448,6 +4451,7 @@
         },
         {
           "name": "Rename Directory",
+          "id": "d7d6d35e-6789-4955-a765-af47b775a05b",
           "request": {
             "auth": {
               "type": "bearer",
@@ -4485,6 +4489,7 @@
         },
         {
           "name": "Delete File or Directory",
+          "id": "a5151ad9-5029-4284-a1b6-2a1aa9cefb6e",
           "request": {
             "auth": {
               "type": "bearer",
@@ -4519,6 +4524,7 @@
         },
         {
           "name": "Move File or Directory",
+          "id": "02f8067c-2d78-4d8a-8bef-1027db809847",
           "request": {
             "auth": {
               "type": "bearer",
@@ -4557,6 +4563,7 @@
         },
         {
           "name": "Copy File or Directory",
+          "id": "cd863c52-8487-492e-af6c-d9dadd02f12a",
           "request": {
             "auth": {
               "type": "bearer",
@@ -4595,6 +4602,7 @@
         },
         {
           "name": "Upload File",
+          "id": "b3b0b518-2381-42c7-9b5b-2bf4f4e0990f",
           "request": {
             "auth": {
               "type": "bearer",
@@ -4624,7 +4632,9 @@
                 {
                   "key": "files",
                   "type": "file",
-                  "src": "/Users/mpb/Desktop/test.png"
+                  "src": [
+                    "/Users/mpb/Desktop/test.png"
+                  ]
                 }
               ]
             },
@@ -4644,6 +4654,7 @@
         },
         {
           "name": "Upload File by URL",
+          "id": "97e2c969-5d6c-4212-96e7-2380b5e6851f",
           "request": {
             "auth": {
               "type": "bearer",
@@ -4682,6 +4693,7 @@
         },
         {
           "name": "Download File",
+          "id": "b3e43d19-c2c7-406d-9bef-3151c18bc158",
           "request": {
             "auth": {
               "type": "bearer",
@@ -4717,6 +4729,7 @@
         },
         {
           "name": "Extract compress file",
+          "id": "b0cb113f-ec26-4606-a9ac-55edb9d4b7bd",
           "request": {
             "auth": {
               "type": "bearer",
@@ -4753,7 +4766,8 @@
           },
           "response": []
         }
-      ]
+      ],
+      "id": "f73a978b-9115-45e5-93cc-e7a6d45ded8a"
     },
     {
       "name": "SCHEDULER",
@@ -4807,14 +4821,76 @@
                 "method": "GET",
                 "header": [],
                 "url": {
-                  "raw": "{{domainURL}}scheduler/v1/jobs/667da7f5-08cc-43b1-971d-c4d38e961079",
+                  "raw": "{{domainURL}}scheduler/v1/jobs/9e7d8f30-55b1-4924-884d-0cba579db790",
                   "host": [
                     "{{domainURL}}scheduler"
                   ],
                   "path": [
                     "v1",
                     "jobs",
-                    "667da7f5-08cc-43b1-971d-c4d38e961079"
+                    "9e7d8f30-55b1-4924-884d-0cba579db790"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Job Logs",
+              "id": "b9c83f07-1dc9-cdd4-750b-215ce4550371",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{domainURL}}scheduler/v1/jobs/html_meia-maniaQuickTest/logs",
+                  "host": [
+                    "{{domainURL}}scheduler"
+                  ],
+                  "path": [
+                    "v1",
+                    "jobs",
+                    "html_meia-maniaQuickTest",
+                    "logs"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Job Lock Status",
+              "id": "dbe2ac8a-d29d-1b50-f5f5-4a01a008482a",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{domainURL}}scheduler/v1/jobs/html_meia-maniaWithSleep/lock",
+                  "host": [
+                    "{{domainURL}}scheduler"
+                  ],
+                  "path": [
+                    "v1",
+                    "jobs",
+                    "html_meia-maniaWithSleep",
+                    "lock"
                   ]
                 }
               },
@@ -4926,7 +5002,7 @@
                   "bearer": [
                     {
                       "key": "token",
-                      "value": "5da64e8b97f18404eb64eee50ccdd7450c9ca371465d2864b3f92071c7bc1ede",
+                      "value": "{{accessToken}}",
                       "type": "string"
                     }
                   ]
@@ -4934,14 +5010,14 @@
                 "method": "POST",
                 "header": [],
                 "url": {
-                  "raw": "{{domainURL}}scheduler/v1/jobs/667da7f5-08cc-43b1-971d-c4d38e961079/run",
+                  "raw": "{{domainURL}}scheduler/v1/jobs/43161aee-03ce-44cc-a8ba-55711ce0471e/run",
                   "host": [
                     "{{domainURL}}scheduler"
                   ],
                   "path": [
                     "v1",
                     "jobs",
-                    "667da7f5-08cc-43b1-971d-c4d38e961079",
+                    "43161aee-03ce-44cc-a8ba-55711ce0471e",
                     "run"
                   ]
                 }
@@ -4965,20 +5041,26 @@
                 "method": "POST",
                 "header": [],
                 "url": {
-                  "raw": "{{domainURL}}scheduler/v1/jobs/bb695f43-18cf-45d7-a103-94d79d04778d/toggle",
+                  "raw": "{{domainURL}}scheduler/v1/jobs/9e7d8f30-55b1-4924-884d-0cba579db790/toggle",
                   "host": [
                     "{{domainURL}}scheduler"
                   ],
                   "path": [
                     "v1",
                     "jobs",
-                    "bb695f43-18cf-45d7-a103-94d79d04778d",
+                    "9e7d8f30-55b1-4924-884d-0cba579db790",
                     "toggle"
                   ]
                 }
               },
               "response": []
-            },
+            }
+          ],
+          "id": "a294b21a-68d9-4a4f-a006-8d3a727e7846"
+        },
+        {
+          "name": "Locks",
+          "item": [
             {
               "name": "List Active Locks",
               "id": "2e6aa708-03c0-8a71-5e5a-fec4a77923a4",
@@ -4996,7 +5078,7 @@
                 "method": "GET",
                 "header": [],
                 "url": {
-                  "raw": "{{domainURL}}scheduler/v1/jobs/locks",
+                  "raw": "{{domainURL}}scheduler/v1/jobs/locks?scheduler_file=scheduler.php",
                   "host": [
                     "{{domainURL}}scheduler"
                   ],
@@ -5004,37 +5086,12 @@
                     "v1",
                     "jobs",
                     "locks"
-                  ]
-                }
-              },
-              "response": []
-            },
-            {
-              "name": "Get Lock Status",
-              "id": "dbe2ac8a-d29d-1b50-f5f5-4a01a008482a",
-              "request": {
-                "auth": {
-                  "type": "bearer",
-                  "bearer": [
-                    {
-                      "key": "token",
-                      "value": "{{accessToken}}",
-                      "type": "string"
-                    }
-                  ]
-                },
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{domainURL}}scheduler/v1/jobs/ff622518-5556-4f85-97a7-5df7664e9898/lock",
-                  "host": [
-                    "{{domainURL}}scheduler"
                   ],
-                  "path": [
-                    "v1",
-                    "jobs",
-                    "ff622518-5556-4f85-97a7-5df7664e9898",
-                    "lock"
+                  "query": [
+                    {
+                      "key": "scheduler_file",
+                      "value": "scheduler.php"
+                    }
                   ]
                 }
               },
@@ -5057,53 +5114,21 @@
                 "method": "DELETE",
                 "header": [],
                 "url": {
-                  "raw": "{{domainURL}}scheduler/v1/jobs/sf.cron_lock_0eb0daf8-72d0-4c04-9fe0-3d6f7e874898.OSODNCh.lock/lock",
+                  "raw": "{{domainURL}}scheduler/v1/jobs/locks",
                   "host": [
                     "{{domainURL}}scheduler"
                   ],
                   "path": [
                     "v1",
                     "jobs",
-                    "sf.cron_lock_0eb0daf8-72d0-4c04-9fe0-3d6f7e874898.OSODNCh.lock",
-                    "lock"
-                  ]
-                }
-              },
-              "response": []
-            },
-            {
-              "name": "Job Logs",
-              "id": "b9c83f07-1dc9-cdd4-750b-215ce4550371",
-              "request": {
-                "auth": {
-                  "type": "bearer",
-                  "bearer": [
-                    {
-                      "key": "token",
-                      "value": "{{accessToken}}",
-                      "type": "string"
-                    }
-                  ]
-                },
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{domainURL}}scheduler/v1/jobs/bc6d724f-d047-41af-806f-82bfa624f81c/logs",
-                  "host": [
-                    "{{domainURL}}scheduler"
-                  ],
-                  "path": [
-                    "v1",
-                    "jobs",
-                    "bc6d724f-d047-41af-806f-82bfa624f81c",
-                    "logs"
+                    "locks"
                   ]
                 }
               },
               "response": []
             }
           ],
-          "id": "a294b21a-68d9-4a4f-a006-8d3a727e7846"
+          "id": "5a885e8a-8be0-454b-aa50-9a2ae573b437"
         },
         {
           "name": "Commands",
@@ -5219,14 +5244,14 @@
                 "method": "GET",
                 "header": [],
                 "url": {
-                  "raw": "{{domainURL}}scheduler/v1/logs/c7f2073f-5e5e-41a5-afe8-42a935d0295b",
+                  "raw": "{{domainURL}}scheduler/v1/logs/c12daddb-65f5-4069-a4e8-c1c97fc79c8e",
                   "host": [
                     "{{domainURL}}scheduler"
                   ],
                   "path": [
                     "v1",
                     "logs",
-                    "c7f2073f-5e5e-41a5-afe8-42a935d0295b"
+                    "c12daddb-65f5-4069-a4e8-c1c97fc79c8e"
                   ]
                 }
               },
@@ -5234,132 +5259,6 @@
             }
           ],
           "id": "22f8d3ae-3bde-45b5-8969-d82a8e284d66"
-        },
-        {
-          "name": "Audit",
-          "item": [
-            {
-              "name": "Audit List",
-              "id": "3a8f9b2c-4d5e-6f7a-8b9c-0d1e2f3a4b5c",
-              "request": {
-                "auth": {
-                  "type": "bearer",
-                  "bearer": [
-                    {
-                      "key": "token",
-                      "value": "{{accessToken}}",
-                      "type": "string"
-                    }
-                  ]
-                },
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{domainURL}}scheduler/v1/audit",
-                  "host": [
-                    "{{domainURL}}scheduler"
-                  ],
-                  "path": [
-                    "v1",
-                    "audit"
-                  ]
-                }
-              },
-              "response": []
-            },
-            {
-              "name": "Audit Details",
-              "id": "4b9c0d1e-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
-              "request": {
-                "auth": {
-                  "type": "bearer",
-                  "bearer": [
-                    {
-                      "key": "token",
-                      "value": "{{accessToken}}",
-                      "type": "string"
-                    }
-                  ]
-                },
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{domainURL}}scheduler/v1/audit/a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-                  "host": [
-                    "{{domainURL}}scheduler"
-                  ],
-                  "path": [
-                    "v1",
-                    "audit",
-                    "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
-                  ]
-                }
-              },
-              "response": []
-            },
-            {
-              "name": "Audit by Job",
-              "id": "5c0d1e2f-6f7a-8b9c-0d1e-2f3a4b5c6d7e",
-              "request": {
-                "auth": {
-                  "type": "bearer",
-                  "bearer": [
-                    {
-                      "key": "token",
-                      "value": "{{accessToken}}",
-                      "type": "string"
-                    }
-                  ]
-                },
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{domainURL}}scheduler/v1/jobs/667da7f5-08cc-43b1-971d-c4d38e961079/audit",
-                  "host": [
-                    "{{domainURL}}scheduler"
-                  ],
-                  "path": [
-                    "v1",
-                    "jobs",
-                    "667da7f5-08cc-43b1-971d-c4d38e961079",
-                    "audit"
-                  ]
-                }
-              },
-              "response": []
-            },
-            {
-              "name": "Active Locks Audit",
-              "id": "6d1e2f3a-7a8b-9c0d-1e2f-3a4b5c6d7e8f",
-              "request": {
-                "auth": {
-                  "type": "bearer",
-                  "bearer": [
-                    {
-                      "key": "token",
-                      "value": "{{accessToken}}",
-                      "type": "string"
-                    }
-                  ]
-                },
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{domainURL}}scheduler/v1/audit/active",
-                  "host": [
-                    "{{domainURL}}scheduler"
-                  ],
-                  "path": [
-                    "v1",
-                    "audit",
-                    "active"
-                  ]
-                }
-              },
-              "response": []
-            }
-          ],
-          "id": "7e2f3a4b-8b9c-0d1e-2f3a-4b5c6d7e8f9a"
         }
       ],
       "id": "ef6790a4-94e2-4c0e-b632-c7c18cfa15c8"
@@ -5928,6 +5827,35 @@
         }
       ],
       "id": "3c6e06fa-b730-48a2-bc1e-8b2d7a699bb5"
+    },
+    {
+      "name": "List all queues with statistics Copy",
+      "id": "dc89fbe0-92e0-4118-af9b-847c18bcd0d0",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{accessToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{domainURL}}bqueue/v1/queues",
+          "host": [
+            "{{domainURL}}bqueue"
+          ],
+          "path": [
+            "v1",
+            "queues"
+          ]
+        }
+      },
+      "response": []
     },
     {
       "name": "Health API",
